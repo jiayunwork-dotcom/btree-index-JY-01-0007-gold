@@ -212,7 +212,7 @@ func (t *BTree) splitLeaf(n *node) (promoteKey []byte, rightPID pager.PageID, sp
 	if werr := t.save(n); werr != nil {
 		return nil, 0, false, werr
 	}
-	return clone(n.keys[mid-1]), rpid, true, nil
+	return clone(right.keys[0]), rpid, true, nil
 }
 
 // splitInner splits an overfull inner node, promoting the median key.
